@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CM-George — Crew Roster &amp; Logbook</title>
+  <style>
+    :root {
+      --bg: #0B101B;
+      --card: #131A29;
+      --border: #232E45;
+      --accent: #F5A623;
+      --text: #E6EDF7;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(245, 166, 35, 0.35);
+      background: rgba(245, 166, 35, 0.08);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 540px;
+      margin: 0 auto 32px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+    .feature {
+      background: rgba(11, 16, 27, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .feature h3 {
+      color: var(--accent);
+      font-size: 14px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .feature p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: opacity 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0B101B;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn:hover { opacity: 0.88; }
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge">Aviation Crew Companion</div>
+    <h1>CM-George</h1>
+    <p class="subtitle">
+      An offline-first pilot roster visualizer, personal flight logbook, and crew layover social companion built for airline crew members worldwide.
+    </p>
+
+    <div class="features">
+      <div class="feature">
+        <h3>Smart Roster Parsing</h3>
+        <p>Import ICS, PDF, or schedule screenshots with automatic local, UTC, and home-base time views.</p>
+      </div>
+      <div class="feature">
+        <h3>Offline-First</h3>
+        <p>Access your parsed duties, block hours, and station details seamlessly in Airplane Mode.</p>
+      </div>
+      <div class="feature">
+        <h3>Crew Social</h3>
+        <p>Connect via Squawk Code to spot shared layovers and coordinate with approved friends.</p>
+      </div>
+    </div>
+
+    <div class="links">
+      <a class="btn btn-primary" href="privacy.html">Privacy Policy</a>
+      <a class="btn btn-secondary" href="terms.html">Terms of Service</a>
+    </div>
+
+    <footer>
+      Operated by Charles Green &middot; Support:
+      <a href="mailto:charlesgr007@gmail.com">charlesgr007@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>

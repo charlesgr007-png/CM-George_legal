@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — CM-George</title>
+  <style>
+    :root {
+      --bg: #0B101B;
+      --card: #131A29;
+      --border: #232E45;
+      --accent: #F5A623;
+      --text: #E6EDF7;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 32px 16px 64px;
+    }
+    .wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 32px;
+    }
+    h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 19px;
+      color: var(--accent);
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+      font-size: 15px;
+    }
+    ul, ol {
+      margin: 0 0 16px 22px;
+      font-size: 15px;
+    }
+    li { margin-bottom: 8px; }
+    strong { color: #FFFFFF; }
+    a { color: var(--accent); }
+    .callout {
+      background: rgba(245, 166, 35, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <nav>
+      <a href="index.html">&larr; CM-George Home</a>
+      <a href="terms.html">Terms of Service &rarr;</a>
+    </nav>
+
+    <article class="card">
+      <h1>Privacy Policy</h1>
+      <div class="meta">
+        <strong>Effective Date:</strong> December 16, 2026 &nbsp;|&nbsp;
+        <strong>Last Updated:</strong> December 16, 2026
+      </div>
+
+      <p>
+        This Privacy Policy explains how <strong>Charles Green</strong> (&ldquo;<strong>CM-George</strong>,&rdquo; &ldquo;<strong>we</strong>,&rdquo; &ldquo;<strong>us</strong>,&rdquo; or &ldquo;<strong>our</strong>&rdquo;) collects, uses, processes, stores, and protects your personal information when you use the <strong>CM-George</strong> mobile application, web application, and related services (collectively, the &ldquo;<strong>Service</strong>&rdquo;).
+      </p>
+      <p>
+        By creating an account or using the Service, you acknowledge that you have read and understood this Privacy Policy.
+      </p>
+
+      <h2>1. Information We Collect</h2>
+      <p>We collect only the information necessary to provide roster visualization, personal flight tracking, and voluntary crew social features:</p>
+      <ul>
+        <li><strong>Account &amp; Authentication Data:</strong> Your email address, encrypted password (if signing up via email), one-time verification codes (OTP), and authentication tokens/identifiers provided by third-party sign-in services if you choose <strong>Sign in with Google</strong> or <strong>Sign in with Apple</strong>.</li>
+        <li><strong>Pilot Profile Data:</strong> Full name, display name/callsign, date of birth, profile photograph (avatar), unique in-app Squawk Code, airline/operator affiliation, home operating base(s) (IATA/ICAO codes), pilot rank/role, and your custom airline roster duty code preferences (Off, Working, Standby/Reserve, Leave, and Simulator codes).</li>
+        <li><strong>Roster, Schedule &amp; Logbook Data:</strong> Files you upload (including <code>.ics</code>, <code>.pdf</code>, <code>.txt</code>, <code>.csv</code>, <code>.json</code>, <code>.html</code>, or image/screenshot files) and the structured schedule data extracted from them&mdash;such as duty dates, flight numbers, departure and arrival airports, local and UTC timestamps, aircraft types, duty hours, block hours, synthetic layover markers, and personal calendar events you manually add.</li>
+        <li><strong>Airline Roster Code Reference Submissions:</strong> If you use our optional Roster Code Extractor, we process the uploaded reference document, generate a cryptographic SHA-256 hash of the file for duplicate detection, and store the extracted generic duty code categories (e.g., &ldquo;SBY,&rdquo; &ldquo;AL,&rdquo; &ldquo;SIM&rdquo;).</li>
+        <li><strong>Social &amp; Communications Data:</strong> Your voluntary friend connections, friend requests, roster/layover event invitations, direct messages, group chat memberships, group chat names/avatars, and messages you send to other users.</li>
+        <li><strong>Usage &amp; Quota Metadata:</strong> Monthly counts of text/ICS roster uploads, PDF/image roster uploads, and roster code extractions used to enforce fair-use service limits, plus basic technical logs required for security and troubleshooting.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>What We Do NOT Collect:</strong> CM-George does <strong>not</strong> track your device&rsquo;s background GPS or real-time physical location. Layover overlaps and crew radar matches are calculated strictly from the airport station codes and dates present in your uploaded roster. You must never upload passenger manifests, passenger names, or non-crew personal data.
+      </div>
+
+      <h2>2. How We Use Your Information</h2>
+      <ol>
+        <li><strong>Roster Parsing &amp; Schedule Display:</strong> Converting uploaded roster files into structured duties, calculating UTC conversions, timezone offsets, and block hours, and caching your schedule locally on your device for offline/Airplane Mode viewing.</li>
+        <li><strong>Crew Social &amp; Layover Matching:</strong> Connecting you with pilots you explicitly add or accept via Squawk Code or friend request, identifying shared layovers or overlapping off-days with approved friends, and delivering direct/group messages.</li>
+        <li><strong>Roster Code Deduplication:</strong> Using SHA-256 file hashes so identical airline code legend documents can return previously extracted generic duty codes instantly without consuming your monthly upload quota. Other users never see your uploaded file, filename, or identity&mdash;only generic uppercase duty code strings.</li>
+        <li><strong>Account Security &amp; Service Integrity:</strong> Verifying your email via 6-digit OTP, preventing unauthorized access, enforcing Row-Level Security (RLS) and upload quotas, and investigating abuse or technical faults.</li>
+        <li><strong>No Sale of Data:</strong> We do <strong>not</strong> sell, rent, or broker your personal data, roster history, or messages to advertisers, data brokers, airlines, or employers.</li>
+      </ol>
+
+      <h2>3. AI Processing &amp; Third-Party Sub-Processors</h2>
+      <p>To operate the Service, we rely on trusted infrastructure providers who process data strictly on our behalf:</p>
+      <ul>
+        <li><strong>Supabase (Database, Authentication, File Storage &amp; Edge Functions):</strong> Hosts our PostgreSQL database (protected by strict Row-Level Security policies), authentication system, avatar storage bucket, and backend Edge Functions.</li>
+        <li><strong>OpenAI (Automated Roster &amp; Code Parsing):</strong> Standard <code>.ics</code> rosters are parsed deterministically on our servers without AI. When you upload a PDF, screenshot/image, non-standard text roster, or airline code legend, the file content is transmitted securely over HTTPS to OpenAI&rsquo;s commercial API solely to extract structured schedule data or duty codes. Raw uploaded roster files are processed in memory and are <strong>not</strong> permanently stored in our database; only the resulting structured duty rows are saved. Under OpenAI&rsquo;s API data usage policies, API inputs are not used to train OpenAI&rsquo;s public models.</li>
+        <li><strong>Google &amp; Apple (OAuth Authentication &amp; App Distribution):</strong> Used only if you opt to sign in with Google or Apple, and for distributing the mobile applications.</li>
+        <li><strong>Email Delivery (SMTP):</strong> Used strictly to send transactional account emails (6-digit verification codes and password resets).</li>
+      </ul>
+
+      <h2>4. Offline Caching &amp; Local Device Storage</h2>
+      <p>
+        CM-George is designed as an offline-first cockpit companion. Your parsed duties and basic profile settings are cached locally on your device so you can view your roster in Airplane Mode. You are responsible for securing your personal device with a passcode or biometric lock.
+      </p>
+
+      <h2>5. Data Sharing &amp; Visibility Controls</h2>
+      <ul>
+        <li><strong>With Other Pilots:</strong> Your display name, avatar, Squawk Code, and basic operational profile may be visible to crew members you connect with or share a group chat with. Your detailed roster duties and layover overlaps are only shared according to your approved friend connections and in-app social settings.</li>
+        <li><strong>Legal Compliance:</strong> We may disclose information if strictly required by applicable law, court order, or valid governmental request, or to protect the safety and rights of CM-George and its users.</li>
+      </ul>
+
+      <h2>6. Data Retention &amp; Instant Account Deletion</h2>
+      <p>We retain your data only for as long as your account remains active.</p>
+      <ul>
+        <li><strong>Instant In-App Deletion:</strong> You may permanently delete your account at any time inside the app via <strong>Settings &rarr; Delete Account</strong>.</li>
+        <li><strong>What Gets Deleted:</strong> Triggering account deletion immediately and permanently purges your authentication credentials, pilot profile, uploaded avatar files, all duties and rosters, personal events, roster code submissions, saved operating bases, friend connections, roster event invites, direct messages, and chat memberships.</li>
+        <li><strong>Shared Group Chats:</strong> To avoid disrupting ongoing group conversations for other crew members, deleting your account removes your membership and your sent messages, while leaving the shared group chat shell intact with the creator field anonymized (<code>null</code>).</li>
+        <li><strong>Local Cache:</strong> Uninstalling the app or logging out clears or invalidates local cached access.</li>
+      </ul>
+
+      <h2>7. Security Measures</h2>
+      <p>
+        We implement industry-standard technical safeguards including TLS/HTTPS encryption in transit, encryption at rest, PostgreSQL Row-Level Security (RLS) isolating each pilot&rsquo;s private records, server-side JWT verification on all backend endpoints, and strict ownership-scoped file storage policies. No electronic transmission or storage system is 100% impenetrable; therefore, we cannot guarantee absolute security.
+      </p>
+
+      <h2>8. International Data Transfers &amp; Your Privacy Rights</h2>
+      <p>
+        Because aviation crew members live and operate globally, your data may be processed on servers located outside your home country. Depending on your jurisdiction (including Hong Kong under the PDPO, the EEA/UK under GDPR, California under CCPA/CPRA, and other applicable laws), you have the right to access your personal data, correct inaccurate data directly inside the app, permanently delete your account and associated data at any time, or object to specific processing activities.
+      </p>
+      <p>
+        To exercise any privacy right that cannot be completed directly inside the app, contact us at <a href="mailto:charlesgr007@gmail.com">charlesgr007@gmail.com</a>.
+      </p>
+
+      <h2>9. Children&rsquo;s Privacy</h2>
+      <p>
+        The Service is intended strictly for adults (18 years of age or older) and aviation professionals. We do not knowingly collect personal information from anyone under 18. If we learn we have collected data from a minor, we will delete it promptly.
+      </p>
+
+      <h2>10. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. If we make material changes, we will update the &ldquo;Last Updated&rdquo; date and notify you within the app or via email. Continued use of the Service after changes take effect constitutes acceptance of the revised Policy.
+      </p>
+
+      <h2>11. Contact Us</h2>
+      <p>
+        For privacy questions, data requests, or security concerns, contact:<br />
+        <strong>Charles Green (CM-George)</strong><br />
+        Email: <a href="mailto:charlesgr007@gmail.com">charlesgr007@gmail.com</a>
+      </p>
+    </article>
+
+    <footer>&copy; 2026 CM-George &middot; Operated by Charles Green</footer>
+  </div>
+</body>
+</html>
