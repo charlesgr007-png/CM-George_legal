@@ -4,213 +4,257 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — CM-George</title>
+  <meta name="description" content="Terms of Service for the CM-George mobile application, web application, and related services." />
   <style>
     :root {
-      --bg: #0B101B;
+      --bg: #0B1120;
       --card: #131A29;
-      --border: #232E45;
-      --accent: #F5A623;
-      --text: #E6EDF7;
-      --muted: #94A3B8;
+      --border: #27314A;
+      --gold: #F5A623;
+      --text: #FFFFFF;
+      --muted: #B0B8C9;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #16223D 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.7;
-      padding: 32px 16px 64px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
     }
-    .wrapper {
+    header {
       max-width: 820px;
+      width: 100%;
       margin: 0 auto;
-    }
-    nav {
+      padding: 24px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
-      font-size: 14px;
     }
-    nav a {
-      color: var(--accent);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
       text-decoration: none;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(245, 166, 35, 0.7);
+    }
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
       font-weight: 600;
     }
-    nav a:hover { text-decoration: underline; }
-    .card {
+    .back-link:hover { color: var(--gold); }
+    main {
+      flex: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 64px;
+    }
+    .doc-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 32px;
+      border-radius: 18px;
+      padding: 32px 28px;
     }
     h1 {
-      font-size: 30px;
+      font-size: clamp(1.75rem, 4vw, 2.3rem);
+      font-weight: 800;
       margin-bottom: 8px;
-      color: #FFFFFF;
     }
     .meta {
       color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 28px;
-      padding-bottom: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
     h2 {
-      font-size: 19px;
-      color: var(--accent);
-      margin-top: 28px;
-      margin-bottom: 10px;
+      color: var(--gold);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 28px 0 10px;
+    }
+    h3 {
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 16px 0 6px;
     }
     p {
-      margin-bottom: 14px;
-      color: var(--text);
-      font-size: 15px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 12px;
     }
-    ul, ol {
-      margin: 0 0 16px 22px;
-      font-size: 15px;
+    ul {
+      margin: 8px 0 14px 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
     }
     li { margin-bottom: 8px; }
-    strong { color: #FFFFFF; }
-    a { color: var(--accent); }
+    strong { color: var(--text); }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     .warning-box {
-      background: rgba(245, 166, 35, 0.1);
-      border: 1px solid rgba(245, 166, 35, 0.45);
-      border-radius: 12px;
-      padding: 20px 22px;
-      margin: 20px 0 24px;
+      background: rgba(245, 166, 35, 0.08);
+      border: 1px solid rgba(245, 166, 35, 0.40);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 14px 0 20px;
     }
-    .warning-box h2 {
-      margin-top: 0;
-      color: var(--accent);
-    }
+    .warning-box p:last-child { margin-bottom: 0; }
     footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
       text-align: center;
       color: var(--muted);
-      font-size: 13px;
-      margin-top: 28px;
+      font-size: 0.88rem;
     }
+    footer a {
+      color: var(--muted);
+      margin: 0 10px;
+      font-weight: 600;
+    }
+    footer a:hover { color: var(--gold); text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="wrapper">
-    <nav>
-      <a href="index.html">&larr; CM-George Home</a>
-      <a href="privacy.html">Privacy Policy &rarr;</a>
-    </nav>
+  <header>
+    <a class="brand" href="/">
+      <span class="brand-dot"></span>
+      CM-George
+    </a>
+    <a class="back-link" href="/">&larr; Back to Home</a>
+  </header>
 
-    <article class="card">
+  <main>
+    <article class="doc-card">
       <h1>Terms of Service</h1>
       <div class="meta">
-        <strong>Effective Date:</strong> December 16, 2026 &nbsp;|&nbsp;
-        <strong>Last Updated:</strong> December 16, 2026
+        Effective Date: December 16, 2026 &nbsp;&bull;&nbsp; Last Updated: December 21, 2026
       </div>
 
       <p>
-        These Terms of Service (&ldquo;<strong>Terms</strong>&rdquo;) form a legally binding agreement between you (&ldquo;<strong>User</strong>,&rdquo; &ldquo;<strong>you</strong>&rdquo;) and <strong>Charles Green</strong> (&ldquo;<strong>CM-George</strong>,&rdquo; &ldquo;<strong>we</strong>,&rdquo; &ldquo;<strong>us</strong>,&rdquo; or &ldquo;<strong>our</strong>&rdquo;) governing your access to and use of the <strong>CM-George</strong> mobile application, web application, and related services (the &ldquo;<strong>Service</strong>&rdquo;).
+        These Terms of Service ("Terms") form a legally binding agreement between you ("User," "you") and <strong>CM-George</strong> ("we," "us," or "our") governing your access to and use of the CM-George mobile application, web application, and related services (the "Service").
       </p>
       <p>
-        <strong>BY CREATING AN ACCOUNT, CLICKING &ldquo;AGREE,&rdquo; OR USING THE SERVICE, YOU AGREE TO BE BOUND BY THESE TERMS. IF YOU DO NOT AGREE, DO NOT USE THE SERVICE.</strong>
+        <strong>BY CREATING AN ACCOUNT, CLICKING "AGREE," OR USING THE SERVICE, YOU AGREE TO BE BOUND BY THESE TERMS. IF YOU DO NOT AGREE, DO NOT USE THE SERVICE.</strong>
       </p>
 
+      <h2>1. Critical Aviation &amp; Operational Disclaimer</h2>
       <div class="warning-box">
-        <h2>1. Critical Aviation &amp; Operational Disclaimer</h2>
-        <ol>
-          <li><strong>NOT AN OFFICIAL AIRLINE OR DISPATCH SYSTEM:</strong> CM-George is strictly a personal schedule visualization, convenience, and social tool. It is <strong>not</strong> an official airline crew scheduling system, Electronic Flight Bag (EFB), dispatch release, or certified regulatory logbook.</li>
-          <li><strong>NO RELIANCE FOR FLIGHT OPERATIONS OR LEGAL COMPLIANCE:</strong> You must <strong>never</strong> rely exclusively on CM-George for report/sign-on times, check-in times, standby/reserve callouts, Flight Time Limitations (FTL), duty time limits, minimum rest requirements, recency, or regulatory logbook compliance (including under HKCAD, FAA, EASA, SACAA, CASA, or ICAO rules).</li>
-          <li><strong>AI PARSING &amp; TIMEZONE ERRORS:</strong> Roster parsing&mdash;particularly from PDFs, screenshots, images, or non-standard formats&mdash;relies in part on automated software and Artificial Intelligence. Parsed outputs may contain inaccuracies, omitted sectors, incorrect local/UTC conversions, Daylight Saving Time (DST) errors, or International Date Line shift errors.</li>
-          <li><strong>SOLE PILOT RESPONSIBILITY:</strong> You remain 100% responsible for cross-verifying every duty, report/sign-on time, standby window, and roster revision directly against your airline&rsquo;s official crew portal or scheduling system. <strong>CM-George assumes zero liability for late, early, or incorrect report/sign-on times, outdated or unsynced roster revisions, missed flights, missed standby callouts, FTL violations, employer disciplinary action, loss of pay, or license/regulatory action.</strong></li>
-        </ol>
+        <p><strong>PLEASE READ THIS SECTION CAREFULLY:</strong></p>
+        <p><strong>NOT AN OFFICIAL AIRLINE OR DISPATCH SYSTEM:</strong> CM-George IS STRICTLY A PERSONAL SCHEDULE VISUALIZATION, CONVENIENCE, AND SOCIAL TOOL. IT IS NOT AN OFFICIAL AIRLINE CREW SCHEDULING SYSTEM, ELECTRONIC FLIGHT BAG (EFB), DISPATCH RELEASE, OR CERTIFIED REGULATORY LOGBOOK.</p>
+        <p><strong>NO RELIANCE FOR FLIGHT OPERATIONS OR LEGAL COMPLIANCE:</strong> YOU MUST NEVER RELY EXCLUSIVELY ON CM-GEORGE FOR REPORT TIMES, CHECK-IN TIMES, STANDBY/RESERVE CALLOUTS, FLIGHT TIME LIMITATIONS (FTL), DUTY TIME LIMITS, MINIMUM REST REQUIREMENTS, RECENCY, OR REGULATORY LOGBOOK COMPLIANCE (INCLUDING UNDER FAA, EASA, HKCAD, SACAA, CASA, OR ICAO RULES).</p>
+        <p><strong>AI PARSING &amp; TIMEZONE ERRORS:</strong> ROSTER PARSING—PARTICULARLY FROM PDFS, SCREENSHOTS, IMAGES, OR NON-STANDARD FORMATS—RELIES IN PART ON AUTOMATED SOFTWARE AND ARTIFICIAL INTELLIGENCE. PARSED OUTPUTS MAY CONTAIN INACCURACIES, OMITTED SECTORS, INCORRECT LOCAL/UTC CONVERSIONS, DAYLIGHT SAVING TIME (DST) ERRORS, OR INTERNATIONAL DATE LINE SHIFT ERRORS.</p>
+        <p><strong>SOLE PILOT RESPONSIBILITY:</strong> YOU REMAIN 100% RESPONSIBLE FOR CROSS-VERIFYING EVERY DUTY, REPORT TIME, STANDBY WINDOW, AND ROSTER REVISION DIRECTLY AGAINST YOUR AIRLINE'S OFFICIAL CREW PORTAL OR SCHEDULING SYSTEM. CM-GEORGE ASSUMES ZERO LIABILITY FOR MISSED FLIGHTS, MISSED STANDBY CALLOUTS, FTL VIOLATIONS, EMPLOYER DISCIPLINARY ACTION, LOSS OF PAY, OR LICENSE/REGULATORY ACTION.</p>
       </div>
 
       <h2>2. Eligibility &amp; Account Security</h2>
       <ul>
-        <li>You must be at least <strong>18 years old</strong> to use the Service.</li>
+        <li>You must be at least 18 years old to use the Service.</li>
         <li>You agree to provide accurate registration information, maintain a strong password (minimum 10 characters with mixed character types if using email sign-up), and keep your login credentials confidential.</li>
-        <li>You are responsible for all activity occurring under your account. Notify <a href="mailto:charlesgr007@gmail.com">charlesgr007@gmail.com</a> immediately if you suspect unauthorized access.</li>
+        <li>You are responsible for all activity occurring under your account. Notify <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a> immediately if you suspect unauthorized access.</li>
       </ul>
 
       <h2>3. User-Uploaded Content &amp; Airline Confidentiality</h2>
       <p>
-        When you upload roster files, airline duty code documents, profile photos, or send chat messages (&ldquo;<strong>User Content</strong>&rdquo;), you retain ownership of your User Content, and you grant CM-George a limited, non-exclusive, revocable license to host, parse, process (including via our AI parsing sub-processor), and display that User Content strictly to operate the Service for you.
+        When you upload roster files, airline duty code documents, profile photos, or send chat messages ("User Content"), you retain ownership of your User Content, and you grant CM-George a limited, non-exclusive, revocable license to host, parse, process (including via our AI parsing and moderation sub-processors), and display that User Content strictly to operate the Service for you.
       </p>
-      <p><strong>Your Legal Warranties Regarding Uploaded Data:</strong> You represent and warrant that:</p>
+      <h3>Your Legal Warranties Regarding Uploaded Data</h3>
+      <p>You represent and warrant that:</p>
       <ul>
         <li>You have the right to upload your personal schedule data for personal organization;</li>
         <li>Your use of CM-George does not violate your employment contract, airline IT/security policy, or any applicable confidentiality agreement;</li>
-        <li>You will <strong>not</strong> upload classified aviation security directives, cockpit access codes, passenger personal data (PNR/manifests), other crew members&rsquo; personal data without their consent, or proprietary airline flight operations manuals (FOM/SOPs).</li>
+        <li>You will NOT upload classified aviation security directives, cockpit access codes, passenger personal data (PNR/manifests), other crew members' personal data without their consent, or proprietary airline flight operations manuals (FOM/SOPs).</li>
       </ul>
 
       <h2>4. Acceptable Use &amp; Community Standards (Crew Social &amp; Chats)</h2>
-      <p>CM-George includes friend connections, layover matching, and direct/group messaging. You agree <strong>not</strong> to:</p>
+      <p>CM-George includes friend connections, layover matching, and direct/group messaging. You agree not to:</p>
       <ul>
         <li>Harass, threaten, defame, stalk, or abuse any other user;</li>
-        <li>Share or publish another crew member&rsquo;s schedule, hotel, or layover location outside the app without their explicit consent;</li>
+        <li>Share or publish another crew member's schedule, hotel, or layover location outside the app without their explicit consent;</li>
         <li>Upload malware, attempt to bypass upload quotas, reverse-engineer our backend APIs/Edge Functions, scrape data, or abuse automated endpoints;</li>
         <li>Impersonate another pilot, airline official, or CM-George representative;</li>
         <li>Post unlawful, sexually explicit, hateful, or infringing content.</li>
       </ul>
       <p>
-        <strong>Moderation &amp; Zero Tolerance:</strong> We maintain zero tolerance for abusive behavior or objectionable content. Users may unfriend, remove, or block other users and report abuse to <a href="mailto:charlesgr007@gmail.com">charlesgr007@gmail.com</a>. We reserve the right to remove any User Content or suspend/terminate accounts that violate these Terms without prior notice.
+        <strong>Moderation &amp; Zero Tolerance:</strong> We maintain zero tolerance for abusive behavior or objectionable content. Users may unfriend, remove, block, or report other users and messages directly inside the app, or email <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a>. We review reports promptly and reserve the right to remove any User Content or suspend/terminate accounts that violate these Terms without prior notice.
       </p>
 
       <h2>5. Service Quotas, Availability &amp; Modifications</h2>
-      <ul>
-        <li>To prevent abuse and manage AI processing costs, CM-George enforces monthly upload limits (such as text/ICS uploads, PDF/image uploads, and roster code extractions). We may adjust free or paid tier quotas at any time.</li>
-        <li>The Service is provided on an <strong>&ldquo;AS IS&rdquo;</strong> and <strong>&ldquo;AS AVAILABLE&rdquo;</strong> basis. We do not guarantee uninterrupted uptime, error-free parsing across all global airline formats, or permanent availability of any specific feature.</li>
-      </ul>
+      <p>
+        To prevent abuse and manage AI processing costs, CM-George enforces monthly upload limits (such as text/ICS uploads, PDF/image uploads, and roster code extractions). We may adjust free or paid tier quotas at any time.
+      </p>
+      <p>
+        The Service is provided on an "AS IS" and "AS AVAILABLE" basis. We do not guarantee uninterrupted uptime, error-free parsing across all global airline formats, or permanent availability of any specific feature.
+      </p>
 
       <h2>6. Intellectual Property</h2>
       <p>
-        All software, code, UI/UX design, trademarks, logos (including the <strong>CM-George</strong> name and emblem), and database architecture are the exclusive property of <strong>Charles Green</strong> and are protected by applicable intellectual property laws. You may not copy, modify, distribute, sell, or lease any part of the Service without our written consent.
+        All software, code, UI/UX design, trademarks, logos (including the CM-George name and emblem), and database architecture are the exclusive property of CM-George and are protected by applicable intellectual property laws. You may not copy, modify, distribute, sell, or lease any part of the Service without our written consent.
       </p>
 
       <h2>7. Disclaimer of Warranties</h2>
       <p>
-        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SERVICE IS PROVIDED <strong>&ldquo;AS IS&rdquo;</strong> AND <strong>&ldquo;AS AVAILABLE&rdquo;</strong> WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, RELIABILITY, OR NON-INFRINGEMENT. WE DO NOT WARRANT THAT PARSED ROSTERS, BLOCK HOURS, TIMEZONE CONVERSIONS, OR OFFLINE CACHED DATA WILL BE ACCURATE, COMPLETE, OR UP TO DATE.
+        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, RELIABILITY, OR NON-INFRINGEMENT. WE DO NOT WARRANT THAT PARSED ROSTERS, BLOCK HOURS, TIMEZONE CONVERSIONS, OR OFFLINE CACHED DATA WILL BE ACCURATE, COMPLETE, OR UP TO DATE.
       </p>
 
       <h2>8. Limitation of Liability</h2>
       <p>
-        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL <strong>CHARLES GREEN</strong>, CM-GEORGE, OR ITS AFFILIATES OR CONTRACTORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES&mdash;INCLUDING BUT NOT LIMITED TO LOST WAGES, MISSED FLIGHTS OR DUTIES, INCORRECT REPORT TIMES, EMPLOYER DISCIPLINARY ACTION, LOSS OF LICENSE, LOSS OF DATA, OR EMOTIONAL DISTRESS&mdash;ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF OR INABILITY TO USE THE SERVICE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL CM-GEORGE, ITS FOUNDERS, OFFICERS, EMPLOYEES, OR CONTRACTORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES—INCLUDING BUT NOT LIMITED TO LOST WAGES, MISSED FLIGHTS OR DUTIES, EMPLOYER DISCIPLINARY ACTION, LOSS OF LICENSE, LOSS OF DATA, OR EMOTIONAL DISTRESS—ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF OR INABILITY TO USE THE SERVICE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
       </p>
       <p>
-        TO THE EXTENT LIABILITY CANNOT BE EXCLUDED UNDER APPLICABLE LAW, OUR TOTAL AGGREGATE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THE SERVICE SHALL NOT EXCEED THE GREATER OF: (A) THE TOTAL AMOUNT YOU PAID TO CM-GEORGE IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM, OR (B) <strong>FIFTY U.S. DOLLARS (USD $50.00)</strong>.
-      </p>
-      <p>
-        Nothing in these Terms excludes or limits liability for death or personal injury caused by negligence, fraud, or any other liability that cannot lawfully be excluded or limited under the laws of the Hong Kong Special Administrative Region (including the Control of Exemption Clauses Ordinance, Cap. 71).
+        TO THE EXTENT LIABILITY CANNOT BE EXCLUDED UNDER APPLICABLE LAW, OUR TOTAL AGGREGATE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THE SERVICE SHALL NOT EXCEED THE GREATER OF: (A) THE TOTAL AMOUNT YOU PAID TO CM-GEORGE IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM, OR (B) FIFTY U.S. DOLLARS (USD $50.00).
       </p>
 
       <h2>9. Indemnification</h2>
       <p>
-        You agree to defend, indemnify, and hold harmless <strong>Charles Green</strong> and CM-George from and against any claims, liabilities, damages, losses, and legal fees arising out of or relating to: (a) your breach of these Terms; (b) your violation of any airline employer policy, NDA, or third-party rights through User Content you upload; (c) your reliance on the Service for operational flight or duty compliance; or (d) your conduct in crew chats and social features.
+        You agree to defend, indemnify, and hold harmless CM-George and its affiliates from and against any claims, liabilities, damages, losses, and legal fees arising out of or relating to: (a) your breach of these Terms; (b) your violation of any airline employer policy, NDA, or third-party rights through User Content you upload; (c) your reliance on the Service for operational flight or duty compliance; or (d) your conduct in crew chats and social features.
       </p>
 
       <h2>10. Termination &amp; Account Deletion</h2>
       <p>
-        You may stop using the Service and permanently delete your account at any time via <strong>Settings &rarr; Delete Account</strong>. We may suspend or terminate your access immediately if you violate these Terms, abuse our AI/backend infrastructure, or engage in conduct that creates legal or security risk for CM-George or other users. Sections 1, 3, 6, 7, 8, 9, and 11 survive termination.
+        You may stop using the Service and permanently delete your account at any time via <strong>Settings &rarr; Delete Account</strong> inside the app, or via our <a href="/delete-account.html">Account Deletion page</a>. We may suspend or terminate your access immediately if you violate these Terms, abuse our AI/backend infrastructure, or engage in conduct that creates legal or security risk for CM-George or other users. Sections 1, 3, 6, 7, 8, 9, and 11 survive termination.
       </p>
 
       <h2>11. Governing Law &amp; Dispute Resolution</h2>
       <p>
-        These Terms are governed by and construed in accordance with the laws of the <strong>Hong Kong Special Administrative Region</strong>, without regard to its conflict-of-law principles. Before filing any formal legal claim, you agree to contact us at <a href="mailto:charlesgr007@gmail.com">charlesgr007@gmail.com</a> and attempt to resolve the dispute informally for at least thirty (30) days. Any unresolved dispute shall be subject to the exclusive jurisdiction of the courts of the <strong>Hong Kong Special Administrative Region</strong>, except where mandatory consumer protection laws in your country of residence require otherwise.
+        These Terms are governed by and construed in accordance with the laws of the <strong>Hong Kong Special Administrative Region</strong>, without regard to its conflict-of-law principles. Before filing any formal legal claim, you agree to contact us at <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a> and attempt to resolve the dispute informally for at least thirty (30) days. Any unresolved dispute shall be subject to the exclusive jurisdiction of the courts located in the Hong Kong Special Administrative Region, except where mandatory consumer protection laws in your country of residence require otherwise.
       </p>
 
       <h2>12. App Store &amp; Google Play Additional Terms</h2>
       <p>
-        If you download CM-George from the Apple App Store or Google Play Store, you acknowledge that these Terms are between you and <strong>Charles Green</strong> only&mdash;not Apple Inc. or Google LLC. Apple and Google have no obligation to furnish maintenance, support, or warranty services for the Service, and are third-party beneficiaries of these Terms with the right to enforce them against you.
+        If you download CM-George from the Apple App Store or Google Play Store, you acknowledge that these Terms are between you and CM-George only—not Apple Inc. or Google LLC. Apple and Google have no obligation to furnish maintenance, support, or warranty services for the Service, and are third-party beneficiaries of these Terms with the right to enforce them against you.
       </p>
 
       <h2>13. Contact Information</h2>
       <p>
         For legal notices, Terms inquiries, or abuse reports, contact:<br />
-        <strong>Charles Green (CM-George)</strong><br />
-        Email: <a href="mailto:charlesgr007@gmail.com">charlesgr007@gmail.com</a>
+        <strong>CM-George Support Team</strong><br />
+        Email: <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a><br />
+        Privacy Inquiries: <a href="mailto:privacy@cmgeorge.app">privacy@cmgeorge.app</a>
       </p>
     </article>
+  </main>
 
-    <footer>&copy; 2026 CM-George &middot; Operated by Charles Green</footer>
-  </div>
+  <footer>
+    <a href="/">Home</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/delete-account.html">Delete Account</a>
+    <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a>
+  </footer>
 </body>
 </html>
