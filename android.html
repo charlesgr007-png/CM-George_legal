@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Install CM-George Android Beta</title>
+  <meta name="description" content="Step-by-step instructions to join the CM-George Android beta on Google Play." />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --card: #131A29;
+      --border: #27314A;
+      --gold: #F5A623;
+      --gold-hover: #FFB845;
+      --text: #FFFFFF;
+      --muted: #B0B8C9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #16223D 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+    header {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(245, 166, 35, 0.7);
+    }
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .back-link:hover { color: var(--gold); }
+    main {
+      flex: 1;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 166, 35, 0.14);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .note {
+      background: rgba(245, 166, 35, 0.10);
+      border: 1px solid rgba(245, 166, 35, 0.40);
+      border-radius: 14px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin: 20px 0 28px;
+    }
+    .note strong { color: var(--gold); }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-body { flex: 1; }
+    .step-body h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .step-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+    .step-body p:last-child { margin-bottom: 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      text-decoration: none;
+      background: var(--gold);
+      color: var(--bg);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 600;
+    }
+    footer a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">
+      <span class="brand-dot"></span>
+      CM-George
+    </a>
+    <a class="back-link" href="/">&larr; Back to Home</a>
+  </header>
+
+  <main>
+    <div class="badge">Android Closed Beta</div>
+    <h1>Install CM-George on Android</h1>
+
+    <div class="note">
+      <strong>Important:</strong> Make sure <strong>Chrome</strong> and your <strong>Google Play Store</strong> app are signed into the <strong>same Gmail account</strong> before starting.
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h2>Join the Beta Group</h2>
+          <p>Open the CM-George beta testers group and tap <strong>Join group</strong>.</p>
+          <a class="btn" href="https://groups.google.com/g/cm-george-beta-testers" target="_blank" rel="noopener">Open Beta Group</a>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h2>Opt In to the Test</h2>
+          <p>Open the Google Play testing link and tap <strong>Become a tester</strong>.</p>
+          <a class="btn" href="https://play.google.com/apps/testing/com.cmgeorge.app" target="_blank" rel="noopener">Become a Tester</a>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h2>Download from Google Play</h2>
+          <p>On the confirmation screen, tap <strong>Download it on Google Play</strong> to install CM-George on your device.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="/delete-account.html">Delete Account</a>
+    <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a>
+  </footer>
+</body>
+</html>
