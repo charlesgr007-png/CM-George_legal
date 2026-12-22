@@ -46,8 +46,8 @@
     .bg-watermark::before {
       content: "";
       position: absolute;
-      width: min(82vw, 640px);
-      height: min(82vw, 640px);
+      width: clamp(680px, 102vmin, 1140px);
+      height: clamp(680px, 102vmin, 1140px);
       border-radius: 50%;
       background: radial-gradient(
         circle,
@@ -55,12 +55,12 @@
         rgba(255, 255, 255, 0.04) 44%,
         transparent 70%
       );
-      filter: blur(22px);
+      filter: blur(24px);
     }
     .bg-glass-orb {
       position: relative;
-      width: min(76vw, 540px);
-      height: min(76vw, 540px);
+      width: clamp(580px, 90vmin, 940px);
+      height: clamp(580px, 90vmin, 940px);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -82,11 +82,11 @@
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
-      opacity: 0.24;
+      opacity: 0.26;
       filter: saturate(1.15);
       mix-blend-mode: lighten;
-      -webkit-mask-image: radial-gradient(circle closest-side, #000 58%, transparent 100%);
-      mask-image: radial-gradient(circle closest-side, #000 58%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle closest-side, #000 62%, transparent 100%);
+      mask-image: radial-gradient(circle closest-side, #000 62%, transparent 100%);
     }
 
     header, main, footer {
@@ -296,9 +296,13 @@
 
     @media (max-width: 560px) {
       main { padding: 40px 20px 52px; }
+      .bg-watermark::before {
+        width: 600px;
+        height: 600px;
+      }
       .bg-glass-orb {
-        width: 340px;
-        height: 340px;
+        width: 520px;
+        height: 520px;
       }
     }
   </style>
