@@ -3,155 +3,222 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CM-George — Crew Roster &amp; Logbook</title>
+  <title>CM-George — Pilot Roster &amp; Crew Social</title>
+  <meta name="description" content="Import, parse, and view your airline roster offline, match layovers with crew friends, and stay connected worldwide." />
   <style>
     :root {
-      --bg: #0B101B;
+      --bg: #0B1120;
       --card: #131A29;
-      --border: #232E45;
-      --accent: #F5A623;
-      --text: #E6EDF7;
-      --muted: #94A3B8;
+      --border: #27314A;
+      --gold: #F5A623;
+      --gold-hover: #FFB845;
+      --text: #FFFFFF;
+      --muted: #B0B8C9;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #16223D 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 20px;
+      line-height: 1.6;
     }
-    .container {
+    header {
+      max-width: 960px;
       width: 100%;
-      max-width: 720px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 32px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(245, 166, 35, 0.7);
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--gold); }
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
       text-align: center;
     }
     .badge {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid rgba(245, 166, 35, 0.35);
-      background: rgba(245, 166, 35, 0.08);
       padding: 6px 14px;
       border-radius: 999px;
+      background: rgba(245, 166, 35, 0.14);
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
       margin-bottom: 20px;
     }
     h1 {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 12px;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
     }
+    h1 span { color: var(--gold); }
     .subtitle {
+      max-width: 620px;
+      margin: 0 auto 36px;
       color: var(--muted);
-      font-size: 16px;
-      max-width: 540px;
-      margin: 0 auto 32px;
+      font-size: 1.08rem;
     }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
-      text-align: left;
-      margin-bottom: 32px;
-    }
-    .feature {
-      background: rgba(11, 16, 27, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-    }
-    .feature h3 {
-      color: var(--accent);
-      font-size: 14px;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-    .feature p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .links {
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       justify-content: center;
-      margin-bottom: 28px;
+      gap: 14px;
+      margin-bottom: 56px;
     }
     .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      transition: opacity 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease;
+      min-width: 215px;
     }
+    .btn:hover { transform: translateY(-2px); }
     .btn-primary {
-      background: var(--accent);
-      color: #0B101B;
+      background: var(--gold);
+      color: var(--bg);
     }
+    .btn-primary:hover { background: var(--gold-hover); }
     .btn-secondary {
-      background: transparent;
+      background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn:hover { opacity: 0.88; }
-    footer {
-      color: var(--muted);
-      font-size: 13px;
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
+    .btn-secondary:hover { border-color: var(--gold); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      text-align: left;
     }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h3 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links {
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--gold); }
   </style>
 </head>
 <body>
-  <main class="container">
-    <div class="badge">Aviation Crew Companion</div>
-    <h1>CM-George</h1>
+  <header>
+    <a class="brand" href="/">
+      <span class="brand-dot"></span>
+      CM-George
+    </a>
+    <nav>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="mailto:support@cmgeorge.app">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="badge">Built for Airline Crew</div>
+    <h1>Your Roster, <span>Offline</span> &amp; Connected.</h1>
     <p class="subtitle">
-      An offline-first pilot roster visualizer, personal flight logbook, and crew layover social companion built for airline crew members worldwide.
+      Import monthly flight rosters from any airline, view local and UTC duties in Airplane Mode, and spot shared layovers with your crew friends.
     </p>
 
-    <div class="features">
-      <div class="feature">
-        <h3>Smart Roster Parsing</h3>
-        <p>Import ICS, PDF, or schedule screenshots with automatic local, UTC, and home-base time views.</p>
-      </div>
-      <div class="feature">
-        <h3>Offline-First</h3>
-        <p>Access your parsed duties, block hours, and station details seamlessly in Airplane Mode.</p>
-      </div>
-      <div class="feature">
-        <h3>Crew Social</h3>
-        <p>Connect via Squawk Code to spot shared layovers and coordinate with approved friends.</p>
-      </div>
+    <div class="cta-row">
+      <!-- Replace # with your TestFlight / App Store URL -->
+      <a class="btn btn-primary" href="#ios-download">Download for iOS</a>
+      <!-- Replace # with your Google Play Closed Testing / Play Store URL -->
+      <a class="btn btn-secondary" href="#android-download">Download for Android</a>
     </div>
 
-    <div class="links">
-      <a class="btn btn-primary" href="privacy.html">Privacy Policy</a>
-      <a class="btn btn-secondary" href="terms.html">Terms of Service</a>
-    </div>
-
-    <footer>
-      Operated by Charles Green &middot; Support:
-      <a href="mailto:charlesgr007@gmail.com">charlesgr007@gmail.com</a>
-    </footer>
+    <section class="grid">
+      <div class="card">
+        <h3>Universal Roster Import</h3>
+        <p>Upload ICS, PDF, text, or screenshots from any airline worldwide and convert them into a clean dark-cockpit calendar.</p>
+      </div>
+      <div class="card">
+        <h3>Offline-First Cockpit Ready</h3>
+        <p>Your parsed schedule and block hours stay cached locally on your device so you can check duties in Airplane Mode.</p>
+      </div>
+      <div class="card">
+        <h3>Crew Radar &amp; Layovers</h3>
+        <p>Connect via Squawk Code, compare schedules side-by-side, and see when you and your friends overlap downroute.</p>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Service</a>
+      <a href="/delete-account.html">Delete Account</a>
+      <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a>
+    </div>
+    <p>&copy; 2026 CM-George. All rights reserved.</p>
+  </footer>
 </body>
 </html>
