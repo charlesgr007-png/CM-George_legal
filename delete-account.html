@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account — CM-George</title>
+  <meta name="description" content="How to permanently delete your CM-George account and associated personal data." />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --card: #131A29;
+      --border: #27314A;
+      --gold: #F5A623;
+      --gold-hover: #FFB845;
+      --red: #FB7185;
+      --text: #FFFFFF;
+      --muted: #B0B8C9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #16223D 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+    }
+    header {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(245, 166, 35, 0.7);
+    }
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .back-link:hover { color: var(--gold); }
+    main {
+      flex: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 64px;
+    }
+    .doc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .intro {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 26px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      color: var(--gold);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 26px 0 10px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+    ol, ul {
+      margin: 8px 0 16px 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    li { margin-bottom: 8px; }
+    strong { color: var(--text); }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .method-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .method-box h2 {
+      margin-top: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      background: var(--gold);
+      color: var(--bg);
+      margin-top: 6px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .note {
+      background: rgba(245, 166, 35, 0.08);
+      border: 1px solid rgba(245, 166, 35, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a {
+      color: var(--muted);
+      margin: 0 10px;
+      font-weight: 600;
+    }
+    footer a:hover { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">
+      <span class="brand-dot"></span>
+      CM-George
+    </a>
+    <a class="back-link" href="/">&larr; Back to Home</a>
+  </header>
+
+  <main>
+    <article class="doc-card">
+      <div class="badge">Account &amp; Data Deletion</div>
+      <h1>Delete Your CM-George Account</h1>
+      <p class="intro">
+        You can permanently delete your <strong>CM-George</strong> account and all associated personal data instantly inside the app, or submit a web deletion request below if you no longer have the app installed.
+      </p>
+
+      <div class="method-box">
+        <h2>Option 1: Instant In-App Deletion (Recommended)</h2>
+        <p>If you still have CM-George installed on your device, your account is purged immediately:</p>
+        <ol>
+          <li>Open the <strong>CM-George</strong> app and sign in to your account.</li>
+          <li>Tap the <strong>Settings</strong> icon in the top-right corner of the Home screen.</li>
+          <li>Scroll to the bottom and tap <strong>Delete Account</strong>.</li>
+          <li>Confirm deletion to permanently remove your account and data immediately.</li>
+        </ol>
+      </div>
+
+      <div class="method-box">
+        <h2>Option 2: Request Deletion via Email</h2>
+        <p>If you have uninstalled the app or can no longer sign in, send us a deletion request from the <strong>email address registered to your CM-George account</strong> so we can verify ownership:</p>
+        <a class="btn" href="mailto:privacy@cmgeorge.app?subject=Account%20Deletion%20Request%20%E2%80%94%20CM-George&body=Hello%20CM-George%20Privacy%20Team%2C%0A%0APlease%20permanently%20delete%20my%20CM-George%20account%20and%20all%20associated%20personal%20data.%0A%0ARegistered%20Account%20Email%3A%20%0A%0AThank%20you.">
+          Request Account Deletion
+        </a>
+        <div class="note">
+          <strong>Processing time:</strong> Verified email deletion requests are completed permanently within <strong>7 days</strong>, and you will receive a confirmation email once finished.
+        </div>
+      </div>
+
+      <h2>What Data Is Permanently Deleted</h2>
+      <p>Deleting your account permanently removes:</p>
+      <ul>
+        <li>Your authentication credentials and account login (email/OAuth identifiers)</li>
+        <li>Your pilot or Ground Crew profile, display name, Squawk Code, and uploaded avatar image</li>
+        <li>All uploaded rosters, parsed duties, flight logs, personal calendar events, and saved operating bases</li>
+        <li>Your custom duty code preferences and roster code submissions</li>
+        <li>All friend/family connections, friend requests, roster event invites, direct messages, and chat memberships</li>
+        <li>Your push notification tokens and usage quota records</li>
+      </ul>
+
+      <h2>What Data Is Retained or Anonymized</h2>
+      <ul>
+        <li><strong>Shared Group Chats:</strong> To avoid breaking ongoing conversations for other crew members, your membership and sent messages are deleted, while the shared group chat shell remains active for other participants with the creator field anonymized (set to <code>null</code>).</li>
+        <li><strong>Generic Airline Code Reference Cache:</strong> Non-personal, generic uppercase duty code strings (e.g., "SBY", "AL") deduplicated by file hash contain no personal information and are not tied to your identity.</li>
+      </ul>
+
+      <h2>Need Help?</h2>
+      <p>
+        If you have questions about your data or privacy rights, review our <a href="/privacy.html">Privacy Policy</a> or contact <a href="mailto:privacy@cmgeorge.app">privacy@cmgeorge.app</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <a href="/">Home</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a>
+  </footer>
+</body>
+</html>
