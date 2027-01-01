@@ -2,290 +2,729 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CM-George — Pilot Roster &amp; Crew Social</title>
-  <meta name="description" content="Import, parse, and view your airline roster offline, match layovers with crew friends, and stay connected worldwide." />
-  <link rel="icon" type="image/png" href="/Logo.png" />
-  <link rel="apple-touch-icon" href="/Logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CM-George — Crew Roster, Offline Weather &amp; Layover Social</title>
+  <meta name="description" content="Built for Flight Crew, Cabin Crew &amp; their families. Import any airline roster, check offline METAR/TAF briefings, explore 3D routes, compare off days &amp; connect on layovers." />
+  <meta name="theme-color" content="#0B101B" />
+
+  <!-- Open Graph / Social Link Previews (WhatsApp, iMessage, Instagram, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cmgeorge.app/" />
+  <meta property="og:title" content="CM-George — Your Roster, Offline &amp; Connected" />
+  <meta property="og:description" content="Import your airline roster in seconds, check cached METAR/TAF briefings in Airplane Mode, explore 3D routes, and spot shared layovers &amp; off days with crew." />
+  <meta property="og:image" content="https://cmgeorge.app/assets/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CM-George — Crew Roster, Weather &amp; Social" />
+  <meta name="twitter:description" content="Built for Flight Crew, Cabin Crew &amp; Family. Works in Airplane Mode." />
+  <meta name="twitter:image" content="https://cmgeorge.app/assets/og-banner.jpg" />
+
+  <link rel="icon" type="image/png" href="Logo.png" />
+  <link rel="apple-touch-icon" href="Logo.png" />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CM-George",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "iOS, Android",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://cmgeorge.app",
+    "description": "Airline crew roster, offline METAR/TAF weather briefings, interactive 3D route globe, schedule comparison, and airline-only layover hubs for Flight Crew, Cabin Crew, and family."
+  }
+  </script>
+
   <style>
     :root {
-      --bg: #0B1120;
+      --bg: #0B101B;
+      --bg-deep: #070B14;
+      --card: #131A29;
+      --surface: #192236;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.20);
       --gold: #F5A623;
-      --gold-hover: #FFB845;
-      --text: #FFFFFF;
-      --muted: #B8C1D4;
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-highlight: rgba(255, 255, 255, 0.24);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(245, 166, 35, 0.10) 0%, transparent 45%),
-        radial-gradient(circle at top center, #16223D 0%, var(--bg) 58%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.6;
-      position: relative;
-      overflow-x: hidden;
+      --gold-light: #FFC25C;
+      --gold-tint: rgba(245, 166, 35, 0.14);
+      --teal: #2DD4BF;
+      --sky: #38BDF8;
+      --coral: #FB7185;
+      --green: #34D399;
+      --text: #F8FAFC;
+      --muted: #A9B7CF;
+      --dim: #7C8CA8;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --max-w: 1160px;
     }
 
-    /* Large soft-glass background logo */
-    .bg-watermark {
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Studio Backdrop */
+    .ambient-bg {
       position: fixed;
       inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       pointer-events: none;
       z-index: 0;
-      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 166, 35, 0.14) 0%, transparent 62%),
+        radial-gradient(circle at 85% 28%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 12% 72%, rgba(45, 212, 191, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #070B14 0%, #0B101B 42%, #080D18 100%);
     }
-    .bg-watermark::before {
-      content: "";
-      position: absolute;
-      width: clamp(680px, 102vmin, 1140px);
-      height: clamp(680px, 102vmin, 1140px);
+    .ambient-rings {
+      position: fixed;
+      top: -260px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1180px;
+      height: 1180px;
       border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(245, 166, 35, 0.16) 0%,
-        rgba(255, 255, 255, 0.04) 44%,
-        transparent 70%
-      );
-      filter: blur(24px);
-    }
-    .bg-glass-orb {
-      position: relative;
-      width: clamp(580px, 90vmin, 940px);
-      height: clamp(580px, 90vmin, 940px);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.05) 0%,
-        rgba(255, 255, 255, 0.01) 55%,
-        rgba(245, 166, 35, 0.03) 100%
-      );
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.04);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.14),
-        0 30px 90px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
-    }
-    .bg-logo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      opacity: 0.26;
-      filter: saturate(1.15);
-      mix-blend-mode: lighten;
-      -webkit-mask-image: radial-gradient(circle closest-side, #000 62%, transparent 100%);
-      mask-image: radial-gradient(circle closest-side, #000 62%, transparent 100%);
+        inset 0 0 0 180px rgba(255, 255, 255, 0.008),
+        0 0 0 160px rgba(245, 166, 35, 0.015);
+      pointer-events: none;
+      z-index: 0;
     }
 
-    header, main, footer {
-      position: relative;
-      z-index: 1;
-    }
-
-    header {
-      max-width: 960px;
+    .page-wrap { position: relative; z-index: 1; }
+    .container {
+      max-width: var(--max-w);
       width: 100%;
       margin: 0 auto;
-      padding: 24px 20px;
+      padding: 0 22px;
+    }
+
+    /* ==========================================================
+       STICKY LIQUID GLASS HEADER
+       ========================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 16px;
+    }
+    .nav-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 16px;
+      border-radius: 20px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(15, 22, 38, 0.72);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 12px 32px rgba(0, 0, 0, 0.28);
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 11px;
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.4px;
-      color: var(--text);
       text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       object-fit: cover;
       border: 1px solid rgba(245, 166, 35, 0.45);
-      box-shadow: 0 0 14px rgba(245, 166, 35, 0.25);
+      box-shadow: 0 0 18px rgba(245, 166, 35, 0.22);
     }
-    nav a {
+    .brand-wordmark .g { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 20px;
       font-size: 0.92rem;
       font-weight: 600;
       transition: color 0.15s ease;
     }
-    nav a:hover { color: var(--gold); }
+    .nav-links a:hover { color: var(--text); }
 
-    main {
-      flex: 1;
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 64px 20px 68px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .badge {
-      display: inline-block;
-      align-self: center;
-      padding: 7px 16px;
-      border-radius: 999px;
-      background: linear-gradient(
-        135deg,
-        rgba(245, 166, 35, 0.18) 0%,
-        rgba(255, 255, 255, 0.04) 100%
-      );
-      backdrop-filter: blur(12px) saturate(140%);
-      -webkit-backdrop-filter: blur(12px) saturate(140%);
-      border: 1px solid rgba(245, 166, 35, 0.42);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      color: var(--gold);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-    h1 {
-      font-size: clamp(2.2rem, 5.2vw, 3.4rem);
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 17px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #0B101B;
       font-weight: 800;
-      line-height: 1.12;
-      margin-bottom: 18px;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+      font-size: 0.88rem;
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(245, 166, 35, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
+      white-space: nowrap;
     }
-    h1 span { color: var(--gold); }
-    .subtitle {
-      max-width: 620px;
-      margin: 0 auto 36px;
+    .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    /* ==========================================================
+       HERO SECTION
+       ========================================================== */
+    .hero {
+      padding: 46px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(245, 166, 35, 0.12);
+      border: 1px solid rgba(245, 166, 35, 0.38);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+    .hero h1 {
+      font-size: clamp(2.45rem, 5.2vw, 3.85rem);
+      font-weight: 850;
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(180deg, #FFD27A 0%, #F5A623 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
       color: var(--muted);
-      font-size: 1.08rem;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+      font-size: clamp(1.02rem, 1.8vw, 1.15rem);
+      max-width: 540px;
+      margin-bottom: 30px;
     }
 
-    .cta-row {
+    .cta-group {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 58px;
+      gap: 13px;
+      margin-bottom: 24px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 14px 26px;
+      padding: 15px 24px;
       border-radius: 16px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       text-decoration: none;
-      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
-      min-width: 215px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-primary {
-      background: linear-gradient(180deg, #FFB63C 0%, var(--gold) 100%);
-      color: var(--bg);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        0 10px 28px rgba(245, 166, 35, 0.28);
-    }
-    .btn-primary:hover {
-      background: linear-gradient(180deg, #FFC25C 0%, var(--gold-hover) 100%);
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #0B101B;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 12px 30px rgba(245, 166, 35, 0.30);
     }
     .btn-secondary {
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.10) 0%,
-        rgba(255, 255, 255, 0.03) 100%
-      );
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--text);
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        inset 0 1px 0 var(--glass-highlight),
-        0 10px 28px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 26px rgba(0, 0, 0, 0.25);
     }
-    .btn-secondary:hover {
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.15) 0%,
-        rgba(255, 255, 255, 0.05) 100%
-      );
-      border-color: rgba(245, 166, 35, 0.55);
+    .btn-secondary:hover { border-color: rgba(245, 166, 35, 0.55); }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: var(--dim);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-strip .check { color: var(--teal); font-weight: 800; }
+
+    /* Hero 3-Card Visual Fan */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 520px;
+      padding: 16px 0;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 166, 35, 0.22) 0%, rgba(56, 189, 248, 0.08) 48%, transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+    }
+    .fan-card {
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+      background: #0B101B;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .fan-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .fan-left {
+      position: absolute;
+      left: 0;
+      width: 190px;
+      transform: rotate(-7deg) translateY(24px);
+      opacity: 0.88;
+      z-index: 1;
+    }
+    .fan-right {
+      position: absolute;
+      right: 0;
+      width: 190px;
+      transform: rotate(7deg) translateY(24px);
+      opacity: 0.88;
+      z-index: 1;
+    }
+    .fan-center {
+      position: relative;
+      width: 256px;
+      z-index: 3;
+      border-color: rgba(245, 166, 35, 0.52);
+      box-shadow: 0 32px 76px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 166, 35, 0.18);
+    }
+    .fan-center:hover { transform: translateY(-6px) scale(1.015); }
+    .fan-left:hover   { transform: rotate(-5deg) translateY(12px) scale(1.03); opacity: 1; z-index: 4; }
+    .fan-right:hover  { transform: rotate(5deg) translateY(12px) scale(1.03); opacity: 1; z-index: 4; }
+
+    /* ==========================================================
+       SECTION HEADERS
+       ========================================================== */
+    section { padding: 68px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+    .section-kicker {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.14;
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.02rem;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      text-align: left;
+    /* ==========================================================
+       INTERACTIVE SCREENSHOT CAROUSEL
+       ========================================================== */
+    .gallery-section {
+      padding: 54px 0 72px;
     }
-    .card {
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.08) 0%,
-        rgba(255, 255, 255, 0.025) 100%
-      );
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow:
-        inset 0 1px 0 var(--glass-highlight),
-        0 12px 32px rgba(0, 0, 0, 0.18);
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .filter-btn.active {
+      background: var(--gold);
+      color: #0B101B;
+      border-color: var(--gold);
+    }
+    .arrow-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.15rem;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(245, 166, 35, 0.18);
+      border-color: rgba(245, 166, 35, 0.55);
+      color: var(--gold-light);
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 22px;
+      padding: 8px 22px 24px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .shot-card {
+      flex: 0 0 278px;
+      scroll-snap-align: start;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.40);
+      cursor: zoom-in;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      position: relative;
+    }
+    .shot-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 166, 35, 0.52);
+    }
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1206 / 2622;
+      object-fit: cover;
+    }
+    .shot-hint {
+      text-align: center;
+      color: var(--dim);
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================
+       ROLE SWITCHER (FLIGHT CREW / CABIN CREW / FAMILY)
+       ========================================================== */
+    .role-tabs {
+      display: inline-flex;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(19, 26, 41, 0.88);
+      border: 1px solid var(--border);
+      gap: 6px;
+      margin: 0 auto 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .role-tab-wrap { text-align: center; }
+    .role-tab {
+      padding: 11px 22px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .role-tab:hover { color: var(--text); }
+    .role-tab.active[data-role="fc"] { background: var(--gold); color: #0B101B; }
+    .role-tab.active[data-role="cc"] { background: var(--sky);  color: #0B101B; }
+    .role-tab.active[data-role="gc"] { background: var(--teal); color: #0B101B; }
+
+    .role-panel {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(25, 34, 54, 0.78), rgba(15, 22, 38, 0.88));
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .role-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .role-panel h3 {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 850;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+    .role-panel p.role-lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+    }
+    .role-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+    .role-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: #D7E0F0;
+      font-size: 0.96rem;
+    }
+    .role-dot {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .role-shot {
+      max-width: 290px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.50);
+      cursor: zoom-in;
+    }
+    .role-shot img { display: block; width: 100%; height: auto; }
+
+    /* ==========================================================
+       BENTO FEATURES GRID
+       ========================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .bento-card {
+      padding: 26px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 14px 36px rgba(0, 0, 0, 0.22);
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.24);
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 166, 35, 0.42);
     }
-    .card h3 {
+    .bento-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      background: rgba(245, 166, 35, 0.13);
+      border: 1px solid rgba(245, 166, 35, 0.30);
       color: var(--gold);
-      font-size: 1.05rem;
+    }
+    .bento-icon.sky   { background: rgba(56, 189, 248, 0.13); border-color: rgba(56, 189, 248, 0.32); color: var(--sky); }
+    .bento-icon.teal  { background: rgba(45, 212, 191, 0.13); border-color: rgba(45, 212, 191, 0.32); color: var(--teal); }
+    .bento-icon.coral { background: rgba(251, 113, 133, 0.13); border-color: rgba(251, 113, 133, 0.32); color: var(--coral); }
+    .bento-icon.green { background: rgba(52, 211, 153, 0.13); border-color: rgba(52, 211, 153, 0.32); color: var(--green); }
+
+    .bento-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
       margin-bottom: 8px;
     }
-    .card p {
+    .bento-card p {
       color: var(--muted);
       font-size: 0.94rem;
     }
 
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
-      background: rgba(11, 17, 32, 0.35);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 24px 20px;
+    /* ==========================================================
+       PRIVACY BANNER
+       ========================================================== */
+    .privacy-box {
+      border-radius: 28px;
+      padding: 40px 34px;
+      background: linear-gradient(135deg, rgba(19, 26, 41, 0.95), rgba(13, 22, 38, 0.90));
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 54px rgba(0, 0, 0, 0.34);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .privacy-box h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      font-weight: 850;
+      line-height: 1.15;
+      margin: 10px 0 12px;
+    }
+    .privacy-box p { color: var(--muted); font-size: 0.98rem; }
+    .privacy-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .p-chip {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #DCE5F5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .p-chip .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================
+       FINAL CTA
+       ========================================================== */
+    .final-cta {
       text-align: center;
+      padding: 54px 28px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 166, 35, 0.22) 0%, transparent 64%),
+        linear-gradient(145deg, rgba(25, 34, 54, 0.92), rgba(11, 16, 27, 0.96));
+      border: 1px solid rgba(245, 166, 35, 0.34);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.44);
+    }
+    .final-cta img {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      border: 1px solid rgba(245, 166, 35, 0.5);
+      box-shadow: 0 12px 30px rgba(245, 166, 35, 0.25);
+      margin-bottom: 18px;
+    }
+    .final-cta h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 850;
+      margin-bottom: 12px;
+    }
+    .final-cta p {
       color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 28px;
+      font-size: 1.02rem;
+    }
+    .final-cta .cta-group { justify-content: center; margin-bottom: 0; }
+
+    /* ==========================================================
+       FOOTER & MOBILE STICKY BAR
+       ========================================================== */
+    footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.72);
+      padding: 32px 20px 44px;
+      text-align: center;
+      color: var(--dim);
       font-size: 0.88rem;
     }
     .footer-links {
-      margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 18px;
+      gap: 14px 24px;
+      margin-bottom: 14px;
     }
     .footer-links a {
       color: var(--muted);
@@ -294,84 +733,570 @@
     }
     .footer-links a:hover { color: var(--gold); }
 
-    @media (max-width: 560px) {
-      main { padding: 40px 20px 52px; }
-      .bg-watermark::before {
-        width: 600px;
-        height: 600px;
-      }
-      .bg-glass-orb {
-        width: 520px;
-        height: 520px;
-      }
+    .mobile-sticky {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 60;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(15, 22, 38, 0.88);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(245, 166, 35, 0.36);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transform: translateY(130%);
+      transition: transform 0.25s ease;
+    }
+    .mobile-sticky.visible { transform: translateY(0); }
+    .mobile-sticky-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .mobile-sticky-left img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+    .mobile-sticky-left strong {
+      display: block;
+      font-size: 0.92rem;
+      line-height: 1.2;
+    }
+    .mobile-sticky-left span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .mobile-sticky-btns { display: flex; gap: 7px; }
+    .mobile-sticky-btns a {
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .ms-ios { background: var(--gold); color: #0B101B; }
+    .ms-and { background: rgba(255, 255, 255, 0.10); color: var(--text); border: 1px solid var(--border); }
+
+    /* ==========================================================
+       LIGHTBOX MODAL
+       ========================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 16, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-height: 92vh;
+      max-width: 92vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-inner img {
+      max-height: 88vh;
+      max-width: 88vw;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+    }
+    .lb-close, .lb-nav {
+      position: fixed;
+      background: rgba(25, 34, 54, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev  { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next  { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    /* ==========================================================
+       RESPONSIVE MOBILE POLISH
+       ========================================================== */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 28px; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .cta-group, .trust-strip { justify-content: center; }
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .role-panel, .privacy-box { grid-template-columns: 1fr; text-align: left; }
+      .role-shot { max-width: 250px; }
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { padding: 24px 0 42px; }
+      .hero-visual { min-height: 410px; }
+      .fan-center { width: 206px; }
+      .fan-left, .fan-right { width: 146px; }
+      .shot-card { flex: 0 0 242px; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .privacy-pills { grid-template-columns: 1fr; }
+      .role-panel, .privacy-box { padding: 24px 20px; }
+      .cta-group .btn { width: 100%; }
+      .arrow-btns { display: none; }
+      .mobile-sticky { display: flex; }
+      footer { padding-bottom: 104px; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-watermark" aria-hidden="true">
-    <div class="bg-glass-orb">
-      <img class="bg-logo" src="/Logo.png" alt="" />
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="ambient-rings" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <!-- STICKY LIQUID GLASS NAV -->
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="Logo.png" alt="CM-George App Icon" />
+          <span class="brand-wordmark"><span class="g">C</span>M-<span class="g">G</span>eorge</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#gallery">Screenshots</a>
+          <a href="#roles">For Crew &amp; Family</a>
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="privacy.html">Legal</a>
+        </nav>
+        <a class="nav-cta" href="#download">Get the App</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="pill-dot"></span>
+            Flight Crew &bull; Cabin Crew &bull; Family
+          </div>
+          <h1>Your Roster, <span class="accent">Offline</span> &amp; Connected.</h1>
+          <p class="hero-sub">
+            Import your airline roster in seconds, check cached METAR &amp; TAF briefings in Airplane Mode, explore your routes on a 3D globe, and spot shared layovers &amp; off days with crew.
+          </p>
+
+          <!-- Note: Swap TestFlight href to your live App Store link once Apple approves v1.3.0 -->
+          <div class="cta-group" id="download">
+            <a class="btn btn-primary" href="https://testflight.apple.com/join/t2J7nHwP" target="_blank" rel="noopener">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.12-.98.04-2.17.65-2.87 1.48-.62.72-1.17 1.89-1.02 3.01 1.1.08 2.2-.55 2.88-1.37z"/></svg>
+              Download for iOS
+            </a>
+            <a class="btn btn-secondary" href="android.html">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+              Download for Android
+            </a>
+          </div>
+
+          <div class="trust-strip">
+            <span><span class="check">&#10003;</span> Works in Airplane Mode</span>
+            <span><span class="check">&#10003;</span> Any Airline Worldwide</span>
+            <span><span class="check">&#10003;</span> Free to Download</span>
+          </div>
+        </div>
+
+        <!-- 3-Phone Hero Fan -->
+        <div class="hero-visual">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="fan-card fan-left" data-lightbox="3" title="Tap to zoom 3D Route Globe">
+            <img src="assets/screenshots/04_3D_Route_Globe.jpg" alt="CM-George Interactive 3D Route Globe" loading="eager" />
+          </div>
+          <div class="fan-card fan-center" data-lightbox="0" title="Tap to zoom Daily Briefing">
+            <img src="assets/screenshots/01_Home_Daily_Briefing.jpg" alt="CM-George Home Daily Briefing" loading="eager" />
+          </div>
+          <div class="fan-card fan-right" data-lightbox="4" title="Tap to zoom Crew Compare">
+            <img src="assets/screenshots/05_Crew_Compare.jpg" alt="CM-George Crew Roster Compare" loading="eager" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SCREENSHOT GALLERY -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Inside the App</div>
+          <h2>Designed for Life on the Line</h2>
+          <p>Swipe through every screen — tap any screenshot to inspect full-size.</p>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="filter-pills" role="tablist" aria-label="Jump to feature">
+            <button class="filter-btn active" data-jump="0">Home &amp; Roster</button>
+            <button class="filter-btn" data-jump="2">METAR &amp; 3D Globe</button>
+            <button class="filter-btn" data-jump="4">Compare &amp; Plans</button>
+            <button class="filter-btn" data-jump="6">Layover Hubs &amp; Chats</button>
+          </div>
+          <div class="arrow-btns">
+            <button class="icon-btn" id="galPrev" aria-label="Scroll left">&#8249;</button>
+            <button class="icon-btn" id="galNext" aria-label="Scroll right">&#8250;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-track" id="galleryTrack">
+        <div class="shot-card" data-lightbox="0"><img src="assets/screenshots/01_Home_Daily_Briefing.jpg" alt="Home Daily Briefing" loading="lazy" /></div>
+        <div class="shot-card" data-lightbox="1"><img src="assets/screenshots/02_Monthly_Roster_Calendar.jpg" alt="Monthly Roster Calendar" loading="lazy" /></div>
+        <div class="shot-card" data-lightbox="2"><img src="assets/screenshots/03_Weather_Flight_Briefing.jpg" alt="Offline METAR and TAF Flight Briefing" loading="lazy" /></div>
+        <div class="shot-card" data-lightbox="3"><img src="assets/screenshots/04_3D_Route_Globe.jpg" alt="Interactive 3D Route Globe" loading="lazy" /></div>
+        <div class="shot-card" data-lightbox="4"><img src="assets/screenshots/05_Crew_Compare.jpg" alt="Crew Roster Compare" loading="lazy" /></div>
+        <div class="shot-card" data-lightbox="5"><img src="assets/screenshots/06_Chat_To_Roster_Padel_Combo.jpg" alt="Turn Crew Chats Into Shared Roster Events" loading="lazy" /></div>
+        <div class="shot-card" data-lightbox="6"><img src="assets/screenshots/07_JFK_Layover_Hub.jpg" alt="Airline Layover Hub with Live Weather and Events" loading="lazy" /></div>
+        <div class="shot-card" data-lightbox="7"><img src="assets/screenshots/08_Flight_And_Cabin_Crew.jpg" alt="Built for Flight Crew and Cabin Crew" loading="lazy" /></div>
+        <div class="shot-card" data-lightbox="8"><img src="assets/screenshots/09_Social_Radar_Overlaps.jpg" alt="Automatic Social Radar for Layovers and Off Days" loading="lazy" /></div>
+        <div class="shot-card" data-lightbox="9"><img src="assets/screenshots/10_Auto_Flight_Chats.jpg" alt="Auto-Synced Operating Flight Chats" loading="lazy" /></div>
+      </div>
+      <p class="shot-hint">Swipe sideways &bull; Tap any card to zoom</p>
+    </section>
+
+    <!-- BUILT FOR FLIGHT CREW, CABIN CREW & FAMILY -->
+    <section id="roles">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Tailored Experience</div>
+          <h2>Built for Every Role in Aviation</h2>
+          <p>Whether you're on the flight deck, leading the cabin, or coordinating life at home — CM-George adapts to you.</p>
+        </div>
+
+        <div class="role-tab-wrap">
+          <div class="role-tabs" role="tablist">
+            <button class="role-tab active" data-role="fc">Flight Crew</button>
+            <button class="role-tab" data-role="cc">Cabin Crew</button>
+            <button class="role-tab" data-role="gc">Family / Ground Crew</button>
+          </div>
+        </div>
+
+        <div class="role-panel" id="rolePanel">
+          <div>
+            <span class="role-badge" id="roleBadge" style="background: rgba(245,166,35,0.16); color: #FFC25C; border: 1px solid rgba(245,166,35,0.4);">Founding Pilot</span>
+            <h3 id="roleTitle">Offline Briefings, 3D Routes &amp; Zero-Friction Crew Compare</h3>
+            <p class="role-lead" id="roleLead">Import any airline roster in seconds and keep your entire month cached locally — from decoded METAR/TAF at ETD to your 3D global route network.</p>
+            <ul class="role-list" id="roleList">
+              <li><span class="role-dot" style="background: rgba(245,166,35,0.18); color: #F5A623;">&#10003;</span><span>Instant NOAA METAR &amp; decoded TAF briefings with wind gust flags and ETD TEMPO highlights cached on device.</span></li>
+              <li><span class="role-dot" style="background: rgba(245,166,35,0.18); color: #F5A623;">&#10003;</span><span>Dedicated Flight Crew (FC) &amp; combined FC + CC airline-only Layover Hubs that auto-join on arrival and leave on departure.</span></li>
+              <li><span class="role-dot" style="background: rgba(245,166,35,0.18); color: #F5A623;">&#10003;</span><span>Side-by-side Crew Compare and Social Radar to catch downroute overlaps and shared days off at base.</span></li>
+            </ul>
+          </div>
+          <div class="role-shot" id="roleShotWrap" data-lightbox="2">
+            <img id="roleShotImg" src="assets/screenshots/03_Weather_Flight_Briefing.jpg" alt="Role feature preview" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE BENTO GRID -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Core Capabilities</div>
+          <h2>Everything Crew Need. Zero Clutter.</h2>
+          <p>Engineered around real airline operations — Base, Local, and UTC times, instant offline access, and real-world social planning.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>Universal Roster Import</h3>
+            <p>Drop in an ICS file, PDF, pasted text, or screenshot from any airline worldwide and customize your own airline duty codes.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon sky">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <h3>Offline METAR &amp; Decoded TAF</h3>
+            <p>Tap any flight for live NOAA weather, VFR/IMC status, wind gust warnings, and applicable ETD TEMPO windows — cached for Airplane Mode.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Interactive 3D Route Globe</h3>
+            <p>Explore every sector you fly this month or over the past 365 days in 3D space with total nautical miles, airports visited, and duty filters.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Crew Compare &amp; Social Radar</h3>
+            <p>Line up your month side by side with crew friends. Automatic Radar surfaces overlapping layovers and shared off days at home base.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon coral">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Chat-to-Roster Shared Plans</h3>
+            <p>Plan padel, coffee, or dinner on your shared off days in group chat — create a Shared Event and it lands straight on everyone's calendar.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon teal">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Airline-Only Layover Hubs</h3>
+            <p>Rolling station rooms exclusively for your airline's crew — complete with live local weather, FC/CC channels, and 1-tap Layover Events.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY SECTION -->
+    <section id="privacy">
+      <div class="container">
+        <div class="privacy-box">
+          <div>
+            <span class="section-kicker" style="color: var(--teal);">Privacy by Design</span>
+            <h2>Go Completely Under the Radar Whenever You Want.</h2>
+            <p>You control every single visibility switch independently — zero ad tracking, no live GPS surveillance, and instant opt-outs for discovery, compare, and crew rooms.</p>
+          </div>
+          <div class="privacy-pills">
+            <div class="p-chip"><span class="dot"></span>Hide from Discovery (PYMK)</div>
+            <div class="p-chip"><span class="dot"></span>Squawk-Code-Only Search</div>
+            <div class="p-chip"><span class="dot"></span>Pause Roster Compare Anytime</div>
+            <div class="p-chip"><span class="dot"></span>Toggle Flight &amp; Layover Chats</div>
+            <div class="p-chip"><span class="dot"></span>Granular Family Permissions</div>
+            <div class="p-chip"><span class="dot"></span>Zero Ad Tracking &bull; Offline Cache</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CONVERSION CTA -->
+    <section>
+      <div class="container">
+        <div class="final-cta">
+          <img src="Logo.png" alt="CM-George Icon" />
+          <h2>Ready for Departure?</h2>
+          <p>Download CM-George free on iOS or Android, import your current month in seconds, and join early to earn your Founding Pilot or Founding CC badge.</p>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="https://testflight.apple.com/join/t2J7nHwP" target="_blank" rel="noopener">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.12-.98.04-2.17.65-2.87 1.48-.62.72-1.17 1.89-1.02 3.01 1.1.08 2.2-.55 2.88-1.37z"/></svg>
+              Download for iOS
+            </a>
+            <a class="btn btn-secondary" href="android.html">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+              Download for Android
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER (ALL LEGAL LINKS INTACT) -->
+    <footer>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="delete-account.html">Delete Account</a>
+        <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a>
+      </div>
+      <p>&copy; 2027 CM-George. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- MOBILE STICKY DOWNLOAD BAR -->
+  <div class="mobile-sticky" id="mobileSticky" aria-label="Quick download">
+    <div class="mobile-sticky-left">
+      <img src="Logo.png" alt="CM-George" />
+      <div>
+        <strong>CM-George</strong>
+        <span>Free &bull; Offline Crew Roster</span>
+      </div>
+    </div>
+    <div class="mobile-sticky-btns">
+      <a class="ms-ios" href="https://testflight.apple.com/join/t2J7nHwP" target="_blank" rel="noopener">iOS</a>
+      <a class="ms-and" href="android.html">Android</a>
     </div>
   </div>
 
-  <header>
-    <a class="brand" href="/">
-      <img class="brand-logo" src="/Logo.png" alt="CM-George logo" />
-      CM-George
-    </a>
-    <nav>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="mailto:support@cmgeorge.app">Support</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="badge">Built for Airline Crew</div>
-    <h1>Your Roster, <span>Offline</span> &amp; Connected.</h1>
-    <p class="subtitle">
-      Import monthly flight rosters from any airline, view local and UTC duties in Airplane Mode, and spot shared layovers with your crew friends.
-    </p>
-
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://testflight.apple.com/join/t2J7nHwP" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.12-.98.04-2.17.65-2.87 1.48-.62.72-1.17 1.89-1.02 3.01 1.1.08 2.2-.55 2.88-1.37z"/>
-        </svg>
-        Download for iOS
-      </a>
-      <a class="btn btn-secondary" href="/android.html">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
-        </svg>
-        Download for Android
-      </a>
+  <!-- FULLSCREEN SCREENSHOT LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous screenshot">&#8249;</button>
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="CM-George screenshot" />
     </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next screenshot">&#8250;</button>
+  </div>
 
-    <section class="grid">
-      <div class="card">
-        <h3>Universal Roster Import</h3>
-        <p>Upload ICS, PDF, text, or screenshots from any airline worldwide and convert them into a clean dark-cockpit calendar.</p>
-      </div>
-      <div class="card">
-        <h3>Offline-First Cockpit Ready</h3>
-        <p>Your parsed schedule and block hours stay cached locally on your device so you can check duties in Airplane Mode.</p>
-      </div>
-      <div class="card">
-        <h3>Crew Radar &amp; Layovers</h3>
-        <p>Connect via Squawk Code, compare schedules side-by-side, and see when you and your friends overlap downroute.</p>
-      </div>
-    </section>
-  </main>
+  <script>
+    (function () {
+      const shots = [
+        "assets/screenshots/01_Home_Daily_Briefing.jpg",
+        "assets/screenshots/02_Monthly_Roster_Calendar.jpg",
+        "assets/screenshots/03_Weather_Flight_Briefing.jpg",
+        "assets/screenshots/04_3D_Route_Globe.jpg",
+        "assets/screenshots/05_Crew_Compare.jpg",
+        "assets/screenshots/06_Chat_To_Roster_Padel_Combo.jpg",
+        "assets/screenshots/07_JFK_Layover_Hub.jpg",
+        "assets/screenshots/08_Flight_And_Cabin_Crew.jpg",
+        "assets/screenshots/09_Social_Radar_Overlaps.jpg",
+        "assets/screenshots/10_Auto_Flight_Chats.jpg"
+      ];
 
-  <footer>
-    <div class="footer-links">
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms of Service</a>
-      <a href="/delete-account.html">Delete Account</a>
-      <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a>
-    </div>
-    <p>&copy; 2026 CM-George. All rights reserved.</p>
-  </footer>
+      // Carousel navigation & category jumps
+      const track = document.getElementById("galleryTrack");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      document.getElementById("galPrev").addEventListener("click", () => {
+        track.scrollBy({ left: -320, behavior: "smooth" });
+      });
+      document.getElementById("galNext").addEventListener("click", () => {
+        track.scrollBy({ left: 320, behavior: "smooth" });
+      });
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const idx = parseInt(btn.dataset.jump, 10) || 0;
+          const card = track.children[idx];
+          if (card) {
+            track.scrollTo({ left: card.offsetLeft - 22, behavior: "smooth" });
+          }
+        });
+      });
+
+      // Role Switcher
+      const roleData = {
+        fc: {
+          badge: "Founding Pilot",
+          badgeStyle: "background: rgba(245,166,35,0.16); color: #FFC25C; border: 1px solid rgba(245,166,35,0.4);",
+          dotStyle: "background: rgba(245,166,35,0.18); color: #F5A623;",
+          title: "Offline Briefings, 3D Routes & Zero-Friction Crew Compare",
+          lead: "Import any airline roster in seconds and keep your entire month cached locally — from decoded METAR/TAF at ETD to your 3D global route network.",
+          items: [
+            "Instant NOAA METAR & decoded TAF briefings with wind gust flags and ETD TEMPO highlights cached on device.",
+            "Dedicated Flight Crew (FC) & combined FC + CC airline-only Layover Hubs that auto-join on arrival and leave on departure.",
+            "Side-by-side Crew Compare and Social Radar to catch downroute overlaps and shared days off at base."
+          ],
+          img: shots[2],
+          shotIdx: 2
+        },
+        cc: {
+          badge: "Founding CC",
+          badgeStyle: "background: rgba(56,189,248,0.16); color: #7DD3FC; border: 1px solid rgba(56,189,248,0.4);",
+          dotStyle: "background: rgba(56,189,248,0.18); color: #38BDF8;",
+          title: "Tailored for Global Cabin Crew Ranks & Layover Plans",
+          lead: "Streamlined onboarding with 40+ international Cabin Crew ranks (FA, BC, FP, SCCM, ISM, Purser & more) — no irrelevant flight-deck fields.",
+          items: [
+            "Join dedicated Cabin Crew (CC) and All-Crew (FC + CC) airline Layover Hubs with live local weather & 1-tap meetups.",
+            "Auto-synced Operating Flight Chats let you coordinate with your whole operating crew before briefing.",
+            "Compare rosters with both Cabin Crew and Flight Crew friends to turn shared off days into real-life plans."
+          ],
+          img: shots[7],
+          shotIdx: 7
+        },
+        gc: {
+          badge: "Home Base +1",
+          badgeStyle: "background: rgba(45,212,191,0.16); color: #5EEAD4; border: 1px solid rgba(45,212,191,0.4);",
+          dotStyle: "background: rgba(45,212,191,0.18); color: #2DD4BF;",
+          title: "Keep Partners & Family Effortlessly in Sync",
+          lead: "Link family members with a simple Squawk Code so they always know when you're flying, away on layover, or off at home — without constant screenshots.",
+          items: [
+            "Live status card shows where their linked crew member is right now, next return home, and upcoming off days.",
+            "Shared Home Base events drop dinners, school runs, and weekends straight onto both calendars.",
+            "Crew members keep full control over visibility level, permissions, and can pause or revoke links anytime."
+          ],
+          img: shots[5],
+          shotIdx: 5
+        }
+      };
+
+      const roleTabs = document.querySelectorAll(".role-tab");
+      const roleBadge = document.getElementById("roleBadge");
+      const roleTitle = document.getElementById("roleTitle");
+      const roleLead = document.getElementById("roleLead");
+      const roleList = document.getElementById("roleList");
+      const roleShotImg = document.getElementById("roleShotImg");
+      const roleShotWrap = document.getElementById("roleShotWrap");
+
+      roleTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.dataset.role;
+          const d = roleData[key];
+          if (!d) return;
+          roleTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          roleBadge.textContent = d.badge;
+          roleBadge.setAttribute("style", d.badgeStyle);
+          roleTitle.textContent = d.title;
+          roleLead.textContent = d.lead;
+          roleList.innerHTML = d.items
+            .map((txt) => `<li><span class="role-dot" style="${d.dotStyle}">&#10003;</span><span>${txt}</span></li>`)
+            .join("");
+          roleShotImg.src = d.img;
+          roleShotWrap.dataset.lightbox = String(d.shotIdx);
+        });
+      });
+
+      // Lightbox
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      let currentIdx = 0;
+
+      function openLightbox(idx) {
+        currentIdx = (idx + shots.length) % shots.length;
+        lbImg.src = shots[currentIdx];
+        lb.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeLightbox() {
+        lb.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-lightbox]").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(parseInt(el.dataset.lightbox, 10) || 0));
+      });
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      document.getElementById("lbPrev").addEventListener("click", () => openLightbox(currentIdx - 1));
+      document.getElementById("lbNext").addEventListener("click", () => openLightbox(currentIdx + 1));
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") openLightbox(currentIdx - 1);
+        if (e.key === "ArrowRight") openLightbox(currentIdx + 1);
+      });
+
+      // Show mobile sticky download bar after scrolling past hero CTAs
+      const sticky = document.getElementById("mobileSticky");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 420) {
+          sticky.classList.add("visible");
+        } else {
+          sticky.classList.remove("visible");
+        }
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>

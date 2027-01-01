@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Install CM-George Android Beta</title>
   <meta name="description" content="Step-by-step instructions to join the CM-George Android beta on Google Play." />
+  <link rel="icon" type="image/png" href="Logo.png" />
+  <link rel="apple-touch-icon" href="Logo.png" />
   <style>
     :root {
       --bg: #0B1120;
@@ -43,12 +45,13 @@
       color: var(--text);
       text-decoration: none;
     }
-    .brand-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 12px rgba(245, 166, 35, 0.7);
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(245, 166, 35, 0.45);
+      box-shadow: 0 0 12px rgba(245, 166, 35, 0.25);
     }
     .back-link {
       color: var(--muted);
@@ -167,11 +170,11 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="/">
-      <span class="brand-dot"></span>
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="Logo.png" alt="CM-George" />
       CM-George
     </a>
-    <a class="back-link" href="/">&larr; Back to Home</a>
+    <a class="back-link" href="index.html">&larr; Back to Home</a>
   </header>
 
   <main>
@@ -214,9 +217,9 @@
   </main>
 
   <footer>
-    <a href="/privacy.html">Privacy Policy</a>
-    <a href="/terms.html">Terms of Service</a>
-    <a href="/delete-account.html">Delete Account</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="delete-account.html">Delete Account</a>
     <a href="mailto:support@cmgeorge.app">support@cmgeorge.app</a>
   </footer>
 </body>
